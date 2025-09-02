@@ -1,0 +1,892 @@
+<template>
+<style>
+    :root {
+        --primary-bg: #ffffff;
+        --secondary-bg: #f4f7f9;
+        --border-color: #e1e8ed;
+        --text-color: #333;
+        --header-color: #1a253c;
+        --accent-color: #007bff;
+        --accent-hover: #0056b3;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: var(--secondary-bg);
+        color: var(--text-color);
+        line-height: 1.6;
+    }
+
+   .container {
+        display: flex;
+        min-height: 100vh;
+    }
+
+    #sidebar {
+        width: 320px;
+        background-color: var(--primary-bg);
+        border-right: 1px solid var(--border-color);
+        padding: 20px;
+        overflow-y: auto;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+    }
+
+    #sidebar h1 {
+        font-size: 1.5em;
+        color: var(--header-color);
+        margin-top: 0;
+        margin-bottom: 20px;
+        border-bottom: 2px solid var(--accent-color);
+        padding-bottom: 10px;
+    }
+
+    #sidebar h2 {
+        font-size: 1.1em;
+        color: var(--header-color);
+        margin-top: 25px;
+        margin-bottom: 10px;
+    }
+
+    #experiment-nav {
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    #experiment-nav li a {
+        display: block;
+        padding: 8px 12px;
+        text-decoration: none;
+        color: var(--text-color);
+        border-radius: 4px;
+        transition: background-color 0.2s ease, color 0.2s ease;
+        font-size: 0.95em;
+    }
+
+    #experiment-nav li a:hover {
+        background-color: var(--secondary-bg);
+    }
+    
+    #experiment-nav li a.active {
+        background-color: var(--accent-color);
+        color: white;
+        font-weight: bold;
+    }
+
+    #main-content {
+        margin-left: 320px; /* Same as sidebar width */
+        padding: 40px;
+        flex-grow: 1;
+    }
+
+    #content-display {
+        background-color: var(--primary-bg);
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    #content-display h2 {
+        font-size: 2em;
+        color: var(--header-color);
+        margin-top: 0;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 15px;
+    }
+
+    #content-display h3 {
+        font-size: 1.3em;
+        color: var(--header-color);
+        margin-top: 30px;
+        margin-bottom: 10px;
+        padding-bottom: 5px;
+        border-bottom: 1px solid var(--secondary-bg);
+    }
+
+    #content-display p, #content-display ul, #content-display ol {
+        margin-bottom: 1em;
+    }
+
+    #content-display ul, #content-display ol {
+        padding-left: 20px;
+    }
+
+    #content-display li {
+        margin-bottom: 0.5em;
+    }
+
+    #content-display code {
+        background-color: var(--secondary-bg);
+        padding: 2px 5px;
+        border-radius: 3px;
+        font-family: "Courier New", Courier, monospace;
+    }
+    
+    #content-display table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    #content-display th, #content-display td {
+        border: 1px solid var(--border-color);
+        padding: 10px;
+        text-align: left;
+    }
+
+    #content-display th {
+        background-color: var(--secondary-bg);
+        font-weight: bold;
+    }
+
+</style>
+<div class="container">
+    <aside id="sidebar">
+        <h1>Neuropharmacology Protocols</h1>
+        <nav id="protocol-nav-container">
+            </nav>
+    </aside>
+    <main id="main-content">
+        <div id="content-display">
+            </div>
+    </main>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    const experimentsData = {
+        part1: {
+            title: "Part I: Preclinical Models in Neuropharmacology",
+            sections: {
+                section1: {
+                    title: "Section 1: Assessment of Anxiolytic and Anxiogenic Activity",
+                    experiments: {
+                        exp1: {
+                            title: "Hole Board Test",
+                            principle: "The Hole Board Test is predicated on the natural curiosity and exploratory behavior of rodents. Spontaneous motor activity in these animals includes movements such as nose-poking into holes, which is interpreted as a measure of exploration. The test posits that a state of anxiety suppresses this exploratory drive. Consequently, anxiolytic drugs are expected to increase the number of head dips and decrease the latency to the first head dip, indicating a reduction in anxiety and a corresponding increase in exploratory behavior.",
+                            apparatus: `
+                                <ul>
+                                    <li><strong>Apparatus:</strong> The primary apparatus is a hole-board, which is often available as an additional board for an Actophotometer. The apparatus consists of a glass box with approximate dimensions of 20\"x20\"x18\". The floor of this box is perforated with evenly spaced holes.</li>
+                                    <li><strong>Subjects:</strong> Swiss albino mice (25-30 g) or Wistar rats are typically used.</li>
+                                    <li><strong>Pharmacological Agents:</strong> A standard anxiolytic test drug, such as Diazepam, is used for the test group, while normal saline serves as the vehicle control.</li>
+                                    <li><strong>Administration Equipment:</strong> Tuberculin syringes and needles are required for intraperitoneal (i.p.) administration, or feeding tubes for oral administration, along with cotton for cleaning.</li>
+                                </ul>`,
+                            procedure: `
+                                <ol>
+                                    <li>The procedure is performed in a dark room to minimize external visual disturbances.</li>
+                                    <li>Swiss albino mice are brought into the experimental room in their home cages and allowed to acclimatize for 30 minutes.</li>
+                                    <li>The mice are randomly divided into a test group and a control group.</li>
+                                    <li>The test compound is administered to the test group, and an equivalent volume of normal saline is administered to the control group via the same route.</li>
+                                    <li>The test is conducted after a specific absorption period: 30 minutes for parenteral administration or 60 minutes for oral administration.</li>
+                                    <li>Each animal is placed individually in the center of the hole-board apparatus and observed for a period of 5 minutes.</li>
+                                    <li>During this period, the latency to the first head dip and the total number of head dips are recorded and subsequently compared between the two groups.</li>
+                                </ol>`,
+                            variables: `
+                                <p>The primary variables measured are:</p>
+                                <ul>
+                                    <li><strong>Time taken for first head dip (seconds):</strong> The latency to initiate exploratory head-poking behavior.</li>
+                                    <li><strong>Number of head dips:</strong> The total frequency of head-poking into the holes during the 5-minute observation period.</li>
+                                </ul>
+                                <p>For a more nuanced analysis, a wider behavioral repertoire can be assessed, including behaviors such as walking (Wa), immobility (Im), rearing (Re), various forms of grooming (FPL, HPL, FG, BG), and edge-sniffing (ES), in addition to the primary head-dip (HD) measure.</p>`,
+                            modifications: `
+                                <ul>
+                                    <li>A modified apparatus features sixteen evenly spaced holes, and the mouse is placed at a corner of the board rather than the center.</li>
+                                    <li>Apparatus designs may include versions without walls or with clear Plexiglas walls, which allow for better observation and the assessment of additional parameters like rearing, grooming, and overall locomotor activity.</li>
+                                    <li>Additional variables can be analyzed, such as the total time spent with the head dipped and the ratio of head dips to edge sniffs. An increase in the head dip/edge sniff ratio is considered a strong indicator of anxiolytic activity.</li>
+                                </ul>`
+                        },
+                        exp2: {
+                            title: "Elevated Plus Maze (EPM)",
+                            principle: "The Elevated Plus Maze (EPM) is a widely used model for assessing anxiety-like behavior in rodents. The principle is rooted in the conflict between the animal's natural tendency to explore a novel environment and its innate fear of open, elevated, and brightly lit spaces. Anxiolytic compounds decrease this fear, leading to an increase in the time spent and the number of entries into the exposed open arms. Conversely, anxiogenic compounds enhance the aversion to the open arms.",
+                            apparatus: `
+                                <ul>
+                                    <li><strong>Apparatus:</strong> The maze consists of four arms in a 'plus' shape, elevated above the floor.
+                                        <ul>
+                                            <li>For mice: Two open arms (20x7 cm) and two closed arms (20x7 cm) elevated to 30 cm.</li>
+                                            <li>For rats: Two open arms (50x10x40 cm) and two enclosed arms (50x10x40 cm) elevated to 50 cm.</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Subjects:</strong> Six Swiss albino mice (25-30 g).</li>
+                                    <li><strong>Pharmacological Agents:</strong> Diazepam (1 mg/kg i.p.) as the standard anxiolytic, with normal saline as control.</li>
+                                    <li><strong>Other Materials:</strong> 70% alcohol for cleaning, syringes, cotton.</li>
+                                </ul>`,
+                            procedure: `
+                                <ol>
+                                    <li>The experiment is conducted in a dark room with uniform, yellow ambient light.</li>
+                                    <li>Mice are acclimatized for 30 minutes.</li>
+                                    <li>Animals are randomly assigned to test and control groups.</li>
+                                    <li>The test group is injected with diazepam (1 mg/kg), and the control group receives normal saline.</li>
+                                    <li>Video tracking software is configured with zones for open and closed arms.</li>
+                                    <li>Thirty minutes after injection, each mouse is placed at the center of the maze, facing an open arm, to begin the test.</li>
+                                </ol>`,
+                            variables: `
+                                <p>The primary measures of anxiety are:</p>
+                                <ul>
+                                    <li>Time spent in the open and enclosed arms.</li>
+                                    <li>The total number of entries into each type of arm.</li>
+                                    <li>Percentage preference for open or closed arms.</li>
+                                </ul>
+                                <p>Additional ethological parameters like head dips, rearing, and risk assessment behaviors can also be scored.</p>`,
+                            applications: `
+                                <ul>
+                                    <li>Assessing CNS depressant activity.</li>
+                                    <li>Studying stress-induced decreases in locomotor activity.</li>
+                                    <li>Investigating behavioral changes in neuropathic pain models.</li>
+                                    <li>Evaluating learning and memory by measuring 'transfer latency'.</li>
+                                </ul>`
+                        },
+                        exp3: {
+                            title: "Vogel Conflict Test",
+                            principle: "The Vogel Conflict Test (VCT) screens for anxiolytic drugs based on conflict-induced behavioral suppression. Animals are motivated to perform an action (drinking) but are simultaneously punished for it (mild electric shock). This conflict creates anxiety that suppresses the behavior. Anxiolytic drugs are identified by their ability to increase the number of punished responses.",
+                            apparatus: `
+                                <ul>
+                                    <li><strong>Apparatus:</strong> A polycarbonate cage with a stainless steel grid floor and a water bottle spout connected to a shock generator.
+                                        <ul>
+                                            <li>For Mice: Cage 29x22x14 cm with a 125ml water bottle.</li>
+                                            <li>For Rats: Cage 43x29x20 cm with a 250ml water bottle.</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Subjects:</strong> Mice or rats of various strains.</li>
+                                    <li><strong>Pharmacological Agents:</strong> Benzodiazepines and barbiturates are known to be effective in this model.</li>
+                                </ul>`,
+                            procedure: `
+                                <ol>
+                                    <li><strong>Water Deprivation:</strong> Animals are deprived of water for 48 hours.</li>
+                                    <li><strong>Training (Day 1):</strong> Animals are trained to drink from the spout.</li>
+                                    <li><strong>Animal Selection:</strong> Only animals with a baseline lick count of more than 20 in 3 minutes are selected.</li>
+                                    <li><strong>Post-Training Schedule:</strong> Animals get water for 1 hour, followed by another 48-hour deprivation.</li>
+                                    <li><strong>Testing (Day 3):</strong> The test drug is administered 30 minutes before a 3-minute test session where a shock is delivered after a predetermined number of licks.</li>
+                                </ol>`,
+                            variables: `
+                                <p>The primary variable is the <strong>number of licks</strong> during the test session. An increase in licks in the drug-treated group indicates anxiolytic properties.</p>`,
+                            methodological_considerations: `
+                                <ul>
+                                    <li><strong>Strengths:</strong> Effective for characterizing classical anxiolytics.</li>
+                                    <li><strong>Limitations:</strong> Results can be confounded by changes in pain perception, thirst, or memory. The model is insensitive to certain anxiolytics like SSRIs.</li>
+                                </ul>`
+                        },
+                        exp4: {
+                            title: "Passive Avoidance Test (Light/Dark Chamber)",
+                            principle: "This test is based on the innate conflict in rodents between their tendency to explore a novel environment and their natural aversion to brightly illuminated areas. Anxiolytic drugs are expected to reduce this aversion, resulting in more time spent in the lit compartment and more transitions between chambers.",
+                            apparatus: `
+                                <ul>
+                                    <li><strong>Apparatus:</strong> A two-chambered box (44x21x21 cm), divided into a small, dark chamber and a larger, illuminated chamber, connected by a small opening.</li>
+                                    <li><strong>Subjects:</strong> Swiss albino mice (25-30 g).</li>
+                                    <li><strong>Pharmacological Agents:</strong> A test drug and normal saline (control).</li>
+                                </ul>`,
+                            procedure: `
+                                <ol>
+                                    <li>The experiment is conducted in a dark room.</li>
+                                    <li>Mice are acclimatized for 30 minutes.</li>
+                                    <li>Animals are divided into groups and administered the drug or saline.</li>
+                                    <li>The test is performed 30-60 minutes after administration.</li>
+                                    <li>Each mouse is initially placed in the dark side. The door between chambers is opened after 3 seconds.</li>
+                                    <li>The mouse is allowed to move freely for a 10-minute observation period.</li>
+                                    <li>The apparatus is cleaned after each trial.</li>
+                                </ol>`,
+                            variables: `
+                                <ul>
+                                    <li>Number of crossings between chambers.</li>
+                                    <li>Time spent in each chamber.</li>
+                                    <li>Latency to enter the lit chamber.</li>
+                                    <li>Avoidance responses like 'stretched attend postures'.</li>
+                                </ul>`
+                        }
+                    }
+                },
+                section2: {
+                    title: "Section 2: Evaluation of Locomotion, Motor Coordination, and Muscle Relaxation",
+                    experiments: {
+                        exp5: {
+                            title: "Open Field Test",
+                            principle: "The Open Field Test (OFT) measures general locomotor activity, exploration, and anxiety-like behavior. The test places an animal in a novel, open arena. A reluctance to enter the more exposed central area of the field (thigmotaxis) is interpreted as an indicator of anxiety.",
+                            apparatus: "A square arena, typically 60x60 cm, with 25 cm high black walls. The floor is divided by grid lines into 9 equal squares, with the middle square designated as the 'central area'.",
+                            procedure: `
+                                <ol>
+                                    <li>The test is conducted in a sound-attenuated, dark room.</li>
+                                    <li>Animals are placed into the arena, either in the center or against a wall.</li>
+                                    <li>Observation duration is 5 minutes for anxiety or 15 minutes for general motor activity.</li>
+                                    <li>Test drugs are administered 30-60 minutes before the test.</li>
+                                    <li>The apparatus is cleaned with 70% ethyl alcohol after each trial.</li>
+                                </ol>`,
+                            variables: `
+                                <ul>
+                                    <li><strong>Locomotor Activity:</strong> Total lines crossed, number of rearing episodes, total distance traveled.</li>
+                                    <li><strong>Anxiety-Like Behavior:</strong> Central square entries/duration, peripheral square entries/duration, stretch-attend postures, freezing, urination, defecation.</li>
+                                </ul>`
+                        },
+                        exp6: {
+                            title: "Rota-rod Test",
+                            principle: "The Rota-rod Test evaluates motor coordination, balance, and motor learning. It assesses the ability of an animal to maintain balance on a rotating rod. Drugs that interfere with motor function will impair performance, leading to a decrease in the time the animal can stay on the rod.",
+                            apparatus: "A methacrylate cylinder attached to a variable-speed motor (2-60 rpm). The rod is divided into multiple lanes. Modern systems include automatic timers that stop when an animal falls.",
+                            procedure: `
+                                <ol>
+                                    <li>Animals are acclimatized for 30 minutes.</li>
+                                    <li>A pre-test is conducted to select animals that can stay on the rod for a minimum duration (e.g., 1 minute).</li>
+                                    <li>Selected animals are divided into groups and administered the test compound or vehicle.</li>
+                                    <li>After 30-60 minutes, animals are placed on the rotating rod for a fixed duration.</li>
+                                    <li>An animal is recorded as failing if it falls off or passively clings to the rod for a full revolution.</li>
+                                </ol>`,
+                            variables: `
+                                <ul>
+                                    <li><strong>Latency to fall:</strong> The time each animal remains on the rod.</li>
+                                    <li><strong>Percent animals falling:</strong> For quantal analysis, the number of animals in each dose group that fail the test.</li>
+                                </ul>`,
+                            modifications: "An <strong>Accelerating Rotarod</strong>, where the speed increases linearly over time, provides a more sensitive measure of fine motor coordination and is useful for characterizing progressive motor deficits in disease models."
+                        },
+                        exp7: {
+                            title: "Grip-strength Apparatus",
+                            principle: "This test provides a quantitative measure of muscular strength (forelimb grip). It relies on the animal's instinct to grasp a surface to resist an involuntary backward pull. The apparatus measures the peak force exerted just before the animal loses its grip.",
+                            apparatus: "A grip strength meter, consisting of a base plate, a steel grip bar connected to a force transducer, and a digital display.",
+                            procedure: `
+                                <ol>
+                                    <li>Animals are acclimatized and assigned to groups.</li>
+                                    <li>The instrument is set up and zeroed.</li>
+                                    <li>The animal is held by the tail and lowered to grasp the steel grip with its forepaws.</li>
+                                    <li>The animal is gently and steadily pulled backward until its grip is released. The meter records the maximal force.</li>
+                                    <li>The procedure is repeated for three trials per animal.</li>
+                                    <li>Measurements are taken at various time points after drug administration.</li>
+                                </ol>`,
+                            variables: "The primary variable is the <strong>pulling force</strong> applied by the animal, measured in grams or Newtons."
+                        },
+                        exp8: {
+                            title: "Traction-wire Test",
+                            principle: "A simple, semi-quantitative method for assessing muscular strength and neuromuscular function. It evaluates an animal's ability to use its forelimbs to grasp a suspended wire and lift its body. Failure indicates neuromuscular impairment.",
+                            apparatus: "A thin horizontal thread or metal wire suspended approximately 30 cm above a soft surface.",
+                            procedure: `
+                                <ol>
+                                    <li>Mice are acclimatized for 30 minutes.</li>
+                                    <li>A preliminary test selects animals that can climb onto the wire within 5 seconds.</li>
+                                    <li>Selected animals are divided into groups and injected with the test drug or saline.</li>
+                                    <li>Thirty minutes later, animals are tested again. An animal is impaired if it cannot touch the wire with its hind limb within 5 seconds or falls.</li>
+                                    <li>General behavior is observed to distinguish specific muscle relaxation from general CNS depression.</li>
+                                </ol>`,
+                            variables: "The primary variable is a binary outcome: <strong>impaired or not impaired</strong>. The percentage of impaired animals in each group is calculated."
+                        },
+                        exp9: {
+                            title: "Infra-red Actimeter (Photoactometer)",
+                            principle: "Provides an automated and objective measurement of spontaneous motor activity. A drug affecting the CNS will cause a change in locomotor activity, which is quantified by the animal interrupting a grid of infrared (IR) light beams. Each interruption is recorded by a counter.",
+                            apparatus: "An automatic Photoactometer consisting of a grid of IR beams (e.g., 16x16) connected to an electronic counter and timer. Newer versions can also measure rearing (Z-axis).",
+                            procedure: `
+                                <ol>
+                                    <li>The experiment is conducted in a dark room.</li>
+                                    <li>Mice are acclimatized and divided into groups.</li>
+                                    <li>Thirty minutes after injection, each animal is placed individually into the Photoactometer for a 10-minute observation period.</li>
+                                    <li>The total count of beam interruptions is recorded.</li>
+                                    <li>The apparatus is cleaned between animals.</li>
+                                </ol>`,
+                            variables: `
+                                <ul>
+                                    <li><strong>Total number of cut-offs:</strong> The total count of beam interruptions.</li>
+                                    <li><strong>Z-axis counts:</strong> Separate counts for rearing (vertical movements).</li>
+                                </ul>`
+                        },
+                        exp10: {
+                            title: "Jiggle Cage",
+                            principle: "A simple, mechanical apparatus for the qualitative assessment of general motor activity. Any movement by the animal on a spring-loaded platform causes it to 'jiggle'. This movement is mechanically transmitted to a writing lever, creating a tracing on a revolving smoked drum (kymograph).",
+                            apparatus: "A Jiggle Cage consists of a metallic plate on a spring, connected to a writing lever. A kymograph with a smoked drum is used for recording.",
+                            procedure: `
+                                <ol>
+                                    <li>Mice are acclimatized.</li>
+                                    <li>Each mouse is placed in the cage, and a basal recording of its activity is taken for 5 minutes.</li>
+                                    <li>Animals are treated with the test drug or vehicle.</li>
+                                    <li>Motor activity is recorded again at specific time points after administration.</li>
+                                    <li>The tracings from the test and control groups are visually compared.</li>
+                                </ol>`,
+                            variables: "Data is qualitative. Analysis is based on the <strong>visual observation of the amplitude and frequency</strong> of the lever's movements. A larger amplitude and higher frequency indicate stimulation, while a flattened trace indicates depression."
+                        }
+                    }
+                },
+                section3: {
+                    title: "Section 3: Assessment of Learning and Memory (Cognition)",
+                    experiments: {
+                        exp11: {
+                            title: "Morris Water Maze",
+                            principle: "A widely used behavioral task to assess spatial learning and memory. An animal is placed in a pool of opaque water and must learn to find a hidden escape platform using distal spatial cues. Learning is demonstrated by a decrease in escape latency over trials.",
+                            apparatus: "A large circular tank filled with opaque water, a hidden platform, high-contrast visual cues around the room, and an overhead camera for tracking.",
+                            procedure: `
+                                <ol>
+                                    <li>Animals are administered the test drug or control for 15 days.</li>
+                                    <li><strong>Training Phase (4 days):</strong> Each animal undergoes four consecutive trials per day. They are allowed 90 seconds to find the platform; if they fail, they are guided to it.</li>
+                                    <li><strong>Memory Test (Probe Trial):</strong> 24 hours after the final training trial, a single probe trial is conducted (often with the platform removed) to assess memory retention.</li>
+                                </ol>`,
+                            variables: `
+                                <ul>
+                                    <li><strong>Escape Latency:</strong> Time taken to find the platform.</li>
+                                    <li><strong>Path Length:</strong> Total distance traveled to find the platform.</li>
+                                    <li><strong>Performance in Probe Trial:</strong> Time spent searching in the target quadrant.</li>
+                                </ul>`
+                        },
+                        exp12: {
+                            title: "Step-through Passive Avoidance",
+                            principle: "Animals learn to avoid a noxious event by suppressing a behavior. Rodents are placed in a lit chamber connected to a dark one. Their preference is to enter the dark. During training, entry is paired with a mild footshock. Memory is assessed by measuring the latency to enter the dark compartment in a later test. A longer latency indicates successful memory.",
+                            apparatus: "A two-chambered box (illuminated and dark) connected by a guillotine door. The floor of the dark chamber is a grid capable of delivering a shock.",
+                            procedure: `
+                                <ol>
+                                    <li><strong>Habituation (Days 1-2):</strong> Animals are placed in the apparatus for 5 minutes each day.</li>
+                                    <li><strong>Acquisition Trial (Day 3):</strong> The animal is placed in the lit chamber. When it steps into the dark chamber, the door closes and a footshock is delivered.</li>
+                                    <li><strong>Retention Trial (24 hours later):</strong> The animal is again placed in the lit chamber, and the latency to step into the dark chamber is measured.</li>
+                                </ol>`,
+                            variables: "<strong>Step-Through Latency (STL):</strong> The time it takes for the animal to enter the dark chamber during the retention test. A longer STL indicates memory enhancement."
+                        },
+                        exp13: {
+                            title: "Barnes Maze (Dry land) Test",
+                            principle: "Assesses spatial learning and memory using milder aversive stimuli (bright light, open space) than the water maze. Animals are placed on a large, circular platform with numerous holes, only one of which leads to a hidden 'escape box'. Animals use distant visual cues to learn the location of the escape hole.",
+                            apparatus: "A circular platform with 20 equidistant holes around the perimeter. A movable escape box can be placed beneath any hole. The apparatus is elevated and illuminated by an overhead light.",
+                            procedure: `
+                                <ol>
+                                    <li><strong>Pre-training (Day 1):</strong> Mice are familiarized with the escape box.</li>
+                                    <li><strong>Training (Days 2-4):</strong> Each mouse receives 4 trials per day for 3 days to locate the escape box.</li>
+                                    <li><strong>Probe Trial (Day 5):</strong> The escape box is removed, and the mouse's search strategy is observed to assess memory.</li>
+                                </ol>`,
+                            variables: `
+                                <ul>
+                                    <li><strong>Escape latency:</strong> Time to enter the escape box.</li>
+                                    <li><strong>Errors:</strong> Number of explorations of incorrect holes.</li>
+                                    <li><strong>Search Strategy:</strong> Categorized as direct (spatial), serial, or mixed. A shift to a direct strategy indicates spatial learning.</li>
+                                </ul>`
+                        }
+                    }
+                },
+                section4: {
+                    title: "Section 4: Models of Depression",
+                    experiments: {
+                        exp14: {
+                            title: "Tail Suspension Test",
+                            principle: "A rapid screening tool for antidepressants. It induces behavioral despair in mice by suspending them by the tail. Initially, the mouse struggles, but eventually becomes immobile. This immobility is interpreted as despair. Antidepressants reduce the duration of immobility.",
+                            apparatus: "Sticking tape and a horizontal surface (e.g., edge of a table) for suspension.",
+                            procedure: `
+                                <ol>
+                                    <li>Mice are acclimatized and divided into groups.</li>
+                                    <li>Thirty minutes after drug/saline administration, a mouse is suspended by its tail using tape.</li>
+                                    <li>The animal's behavior is observed for 5 minutes, and the total time spent immobile is recorded.</li>
+                                </ol>`,
+                            variables: "The primary variable is the <strong>duration of immobility</strong> (in seconds). A decrease in immobility time indicates antidepressant-like activity."
+                        },
+                        exp15: {
+                            title: "Forced Swim Test",
+                            principle: "Also known as the Porsolt swim test, it induces behavioral despair by forcing a rodent to swim in a restricted space with no escape. Initial active escape behaviors are replaced by periods of immobility (floating). This immobility is considered a state of despair, and its duration is reduced by antidepressants.",
+                            apparatus: "A vertical Plexiglas cylinder filled with water to a depth of 15 cm, maintained at 25°C.",
+                            procedure: `
+                                <ol>
+                                    <li><strong>Preconditioning (Day 1):</strong> Each rat is forced to swim for 15 minutes to induce despair.</li>
+                                    <li><strong>Testing (Day 2):</strong> 24 hours later, animals are treated with the drug/vehicle. After 30-60 minutes, they are placed back in the cylinder for a 5-minute test session.</li>
+                                    <li>The duration of immobility during the test session is recorded.</li>
+                                </ol>`,
+                            variables: "The primary variable is the <strong>duration of immobility</strong> during the 5-minute test. A decrease suggests antidepressant activity. Different drug classes may affect climbing vs. swimming behavior."
+                        },
+                        exp16: {
+                            title: "Shuttle Box Test",
+                            principle: "Models depression through the paradigm of Learned Helplessness (LH). Exposure to an uncontrollable, inescapable stressor (footshocks) leads to a state where the animal 'gives up' and fails to make escape attempts later, even when an escape route is available. This is considered analogous to symptoms of human depression.",
+                            apparatus: "A two-compartment shuttle box with a grid floor for delivering footshocks. The compartments are separated by a wall with a small opening.",
+                            procedure: `
+                                <ol>
+                                    <li><strong>Induction of Helplessness (2 days):</strong> The experimental group is exposed to a session of 360 unpredictable and inescapable footshocks.</li>
+                                    <li><strong>Assessment (Day 3):</strong> 24 hours later, performance is tested. A light stimulus (conditioned stimulus) signals an impending footshock. The animal can shuttle to the other compartment to avoid or escape the shock.</li>
+                                </ol>`,
+                            variables: `
+                                <ul>
+                                    <li><strong>Number of Escape Failures:</strong> The primary indicator of learned helplessness.</li>
+                                    <li><strong>Escape Latency:</strong> Time taken to escape after shock onset.</li>
+                                    <li><strong>Number of Avoidances:</strong> Successful avoidances during the light stimulus.</li>
+                                </ul>`
+                        }
+                    }
+                },
+                section5: {
+                    title: "Section 5: Models of Pain and Inflammation",
+                    experiments: {
+                        exp17: {
+                            title: "Hot and Cold Plate Analgesiometer",
+                            principle: "A physical model of pain measuring the response to a thermal noxious stimulus. When an animal is placed on a heated surface, the time it takes to show a characteristic pain response (licking hind paws, jumping) is measured. This test is effective for detecting centrally acting analgesics, which prolong this response latency.",
+                            apparatus: "A Hot and Cold Plate Analgesiometer with a thermostat to control surface temperature (e.g., 55-56°C).",
+                            procedure: `
+                                <ol>
+                                    <li>The hot plate temperature is set.</li>
+                                    <li>Animals are divided into groups and administered drugs.</li>
+                                    <li>Animals are tested individually at various time points post-injection.</li>
+                                    <li>Each animal is placed on the hot plate, and the latency to the first pain response is recorded.</li>
+                                    <li>A cut-off time (e.g., 10-15 seconds) is enforced to prevent tissue damage.</li>
+                                </ol>`,
+                            variables: "<strong>Response Latency:</strong> The time (in seconds) until the characteristic pain response occurs. An increase in latency indicates analgesia."
+                        },
+                        exp18: {
+                            title: "Tail Flick Test",
+                            principle: "An assay of acute nociception that measures a spinally mediated reflex. A high-intensity beam of radiant heat is focused on the animal's tail. The time from stimulus onset to the rapid flick or withdrawal of the tail is recorded. It is a direct measure of spinal processing of nociceptive information.",
+                            apparatus: "A tail flick apparatus with a radiant heat source, a shutter control, an animal restrainer, and a sensor to detect the tail flick.",
+                            procedure: `
+                                <ol>
+                                    <li>Animals are acclimatized and placed in the restrainer.</li>
+                                    <li>Baseline latencies are recorded (adjusted to ~6 seconds). A cut-off time is set to prevent tissue damage.</li>
+                                    <li>Animals are grouped and injected with the test agent.</li>
+                                    <li>The tail-flick test is performed at multiple time points after injection.</li>
+                                </ol>`,
+                            variables: `
+                                <ul>
+                                    <li><strong>Reaction Time (Latency):</strong> Time for the animal to show a tail-flick response.</li>
+                                    <li><strong>Percent Maximal Possible Effect (%MPE):</strong> A normalized measure of the analgesic effect.</li>
+                                </ul>`
+                        },
+                        exp19: {
+                            title: "Plethysmography",
+                            principle: "The standard method for quantifying acute inflammation by measuring edema (swelling), based on Archimedes' principle. An inflammatory agent (e.g., carrageenan) is injected into the animal's paw. The volume of the swollen paw is measured by immersing it in a liquid and recording the volume of displaced fluid. Anti-inflammatory drugs reduce this edema formation.",
+                            apparatus: "A mercury plethysmograph or a digital plethysmograph.",
+                            procedure: `
+                                <ol>
+                                    <li>Animals are fasted and hydrated.</li>
+                                    <li>The test drug or vehicle is administered.</li>
+                                    <li>The basal paw volume is measured.</li>
+                                    <li>Carrageenan is injected into the plantar surface of the hind paw.</li>
+                                    <li>Paw volume is measured again at subsequent time points to track edema progression.</li>
+                                </ol>`,
+                            variables: `
+                                <ul>
+                                    <li><strong>Increase in Paw Volume:</strong> The change in paw volume from baseline.</li>
+                                    <li><strong>Percent Inhibition:</strong> The anti-inflammatory effect expressed as the percent inhibition of edema.</li>
+                                </ul>`
+                        },
+                        exp20: {
+                            title: "Paw Pressure Apparatus",
+                            principle: "Also known as the Randall-Selitto test, this mechanical assay measures mechanical hyperalgesia (increased sensitivity to pressure) during inflammation. A gradually increasing pressure is applied to the paw. The force at which the animal shows a pain response is the pain threshold. In an inflamed paw, this threshold is lowered. Analgesics raise this lowered threshold.",
+                            apparatus: "A Paw Pressure Analgesiometer, which applies and measures force via a motor-driven conic point mounted on a strain gauge.",
+                            procedure: `
+                                <ol>
+                                    <li>Inflammation is induced by injecting an agent (e.g., Brewer's yeast) into the paw.</li>
+                                    <li>The animal's baseline pain threshold is recorded.</li>
+                                    <li>After inflammation develops, a steadily increasing pressure is applied until the animal shows a pain response.</li>
+                                    <li>The test drug is administered, and the pain threshold is measured again at various time points.</li>
+                                </ol>`,
+                            variables: `
+                                <ul>
+                                    <li><strong>Mean Applied Force (Pain Threshold):</strong> The force (in grams) required to elicit a pain response.</li>
+                                    <li><strong>Percent Increase in Pain Threshold:</strong> Quantifies the analgesic effect.</li>
+                                </ul>`
+                        }
+                    }
+                },
+                section6: {
+                    title: "Section 6: Models of Drug Dependence and Reward",
+                    experiments: {
+                        exp21: {
+                            title: "Conditioned Place Preference",
+                            principle: "A behavioral paradigm to measure the motivational properties (rewarding or aversive) of a stimulus, like a drug. A neutral environment is repeatedly paired with drug administration. If the drug is rewarding, the animal forms a positive association. When later given a choice, the animal will spend more time in the drug-paired chamber.",
+                            apparatus: "A CPP apparatus, typically a two- or three-compartment box with distinct visual and tactile cues in each compartment.",
+                            procedure: `
+                                <ol>
+                                    <li><strong>Pre-conditioning Test (Baseline):</strong> The animal freely explores all compartments to determine any innate preference.</li>
+                                    <li><strong>Conditioning Phase (Multiple Days):</strong> Consists of alternating sessions. On 'drug days', the animal is injected with the drug and confined to one compartment. On 'saline days', it's injected with vehicle and confined to the other.</li>
+                                    <li><strong>Post-conditioning Test (Choice Test):</strong> The animal is placed in the apparatus in a drug-free state with free access to all compartments. Time spent in each is recorded.</li>
+                                </ol>`,
+                            variables: "The primary variable is the <strong>change in time spent in the drug-paired compartment</strong> from the pre-conditioning to the post-conditioning test."
+                        },
+                        exp22: {
+                            title: "Operant Conditioning",
+                            principle: "A sophisticated model to study the reinforcing properties of drugs and mechanisms of relapse. A behavior (lever pressing) followed by a pleasant consequence (drug delivery) is likely to be repeated. The model includes acquisition (learning), extinction (behavior ceases when reward is withheld), and reinstatement (resumption of drug-seeking triggered by cues, stress, or a drug prime), which models relapse.",
+                            apparatus: "An operant conditioning chamber ('Skinner box') with levers, a drug delivery system, and cue lights/tones, all controlled by a computer.",
+                            procedure: `
+                                <ol>
+                                    <li><strong>Training (Acquisition):</strong> Rats are trained to press an active lever to receive a drug infusion.</li>
+                                    <li><strong>Extinction:</strong> Pressing the active lever no longer results in drug delivery, and the behavior declines.</li>
+                                    <li><strong>Reinstatement (Relapse Test):</strong> After extinction, relapse is triggered by a drug-prime, cue presentation, or stress, and the increase in lever pressing is measured.</li>
+                                </ol>`,
+                            variables: "<strong>Number of responses on the active vs. inactive lever.</strong> A significant increase in active lever presses during the reinstatement test indicates relapse."
+                        }
+                    }
+                },
+                section7: {
+                    title: "Section 7: Models of Epilepsy and Psychosis",
+                    experiments: {
+                        exp23: {
+                            title: "Electroconvulsiometer",
+                            principle: "Used for the Maximal Electroshock Seizure (MES) test, a primary screen for drugs effective against generalized tonic-clonic seizures. A brief, suprathreshold electrical stimulus is applied to a rodent's brain, inducing a maximal seizure pattern. The critical component is the tonic hind-limb extension (HLE). An anticonvulsant drug prevents or abolishes the HLE phase.",
+                            apparatus: "An Electroconvulsiometer, which delivers a precisely controlled electrical stimulus via corneal or auricular electrodes.",
+                            procedure: `
+                                <ol>
+                                    <li>An electrolyte is applied to the eyes (for corneal electrodes).</li>
+                                    <li>The animal is restrained, electrodes are applied, and the stimulus is delivered.</li>
+                                    <li>The animal is observed for the seizure pattern, specifically the presence of tonic hind limb extension.</li>
+                                    <li>For drug testing, pre-selected animals are administered the drug or vehicle prior to the electroshock.</li>
+                                </ol>`,
+                            variables: "The primary endpoint is quantal: the <strong>presence or absence of the tonic hind-limb extension</strong>. Data is used to calculate an ED50."
+                        },
+                        exp24: {
+                            title: "Cook's Pole Apparatus",
+                            principle: "A behavioral model to screen for antipsychotic activity and differentiate it from sedation. An animal is trained to avoid a footshock (unconditioned stimulus) by responding to a warning buzzer (conditioned stimulus) by climbing a pole. Antipsychotic drugs selectively block the conditioned avoidance response (CAR) while leaving the unconditioned escape response (UCR) intact. Sedatives block both.",
+                            apparatus: "A chamber with a grid floor for shocks, a buzzer, and a suspended pole for the animal to climb.",
+                            procedure: `
+                                <ol>
+                                    <li><strong>Training:</strong> Rats are trained over several days. Each trial consists of the buzzer followed by the footshock. The rat learns to climb the pole to escape the shock, and eventually to avoid it by climbing during the buzzer.</li>
+                                    <li><strong>Testing:</strong> Trained animals are administered the test drug, sedative, or vehicle, and their performance on CAR and UCR is recorded.</li>
+                                </ol>`,
+                            variables: `
+                                <ul>
+                                    <li><strong>Conditioned Avoidance Response (CAR):</strong> Climbing the pole during the buzzer.</li>
+                                    <li><strong>Unconditioned Response (UCR) / Escape Response:</strong> Climbing the pole after the shock has started.</li>
+                                </ul>`
+                        }
+                    }
+                },
+                section8: {
+                    title: "Section 8: Specialized Experimental Techniques",
+                    experiments: {
+                        exp25: {
+                            title: "Stereotactic Apparatus",
+                            principle: "A minimally invasive surgical technique using a three-dimensional Cartesian coordinate system to precisely target specific points within the brain. The system uses coordinates (X, Y, Z) relative to a known anatomical landmark (bregma) on the skull. A stereotactic atlas provides a map for guiding a probe, cannula, or electrode with sub-millimeter precision.",
+                            apparatus: "A stereotactic apparatus (frame, ear bars, nose holder, three-axis manipulator), a micro-drill, and a microinjection pump.",
+                            procedure: `
+                                <ol>
+                                    <li>The animal is anesthetized and fixed securely in the stereotactic frame.</li>
+                                    <li>A midline incision is made to expose the skull and locate bregma, which is set as the zero point.</li>
+                                    <li>Coordinates for the target brain region are determined from a stereotactic atlas.</li>
+                                    <li>A small burr hole is drilled at the calculated coordinates on the skull.</li>
+                                    <li>The injection cannula is lowered to the target depth, and the substance is slowly injected.</li>
+                                    <li>The animal receives post-operative care.</li>
+                                </ol>`,
+                            applications: `
+                                <p>Used to create animal models of various neurological and psychiatric diseases by delivering specific neurotoxins to targeted brain regions.</p>
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Disease Model</th>
+                                            <th>Inducing Agent</th>
+                                            <th>Target Brain Site</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Alzheimer's Disease</td>
+                                            <td>β-amyloid, Colchicine</td>
+                                            <td>Hippocampus</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Parkinson's Disease</td>
+                                            <td>6-OHDA, MPTP</td>
+                                            <td>Corpus Striatum</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Huntington's Disease</td>
+                                            <td>Quinolinic acid</td>
+                                            <td>Corpus Striatum</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Intra-cerebroventricular (ICV) Injection</td>
+                                            <td>Various Drugs</td>
+                                            <td>Lateral Ventricle</td>
+                                        </tr>
+                                    </tbody>
+                                </table>`
+                        }
+                    }
+                }
+            }
+        },
+        part2: {
+            title: "Part II: Clinical Pharmacology Techniques",
+            sections: {
+                section9: {
+                    title: "Section 9: Assessment of Psychomotor and Cognitive Function",
+                    experiments: {
+                        exp26: {
+                            title: "Computerized Psychomotor Testing",
+                            principle: "Computerized psychometric test batteries provide a quantitative and objective evaluation of the effects of CNS-active drugs on a range of cognitive and psychomotor functions, such as attention, reaction time, vigilance, and visual-motor coordination. They create a detailed profile of a drug's cognitive effects.",
+                            apparatus: "Specialized software (e.g., Mindomatics) on a PC, connected to a custom-built response box with a digital pad and pen.",
+                            procedure: `
+                                <p>The battery includes several distinct tests:</p>
+                                <ul>
+                                    <li><strong>Finger Taping Test (FTT):</strong> Measures motor speed.</li>
+                                    <li><strong>Simple Reaction Test (SRT):</strong> Assesses attention and basic sensory-motor performance.</li>
+                                    <li><strong>Choice Discrimination Test (CDT):</strong> Measures attention and response speed in a choice context.</li>
+                                    <li><strong>Digit Symbol Substitution Test (DSST):</strong> Assesses attention, response speed, and visuo-motor coordination.</li>
+                                    <li><strong>Digit Vigilance Test (DVT):</strong> Measures alertness and sustained attention.</li>
+                                    <li><strong>Card Sorting Test (CST):</strong> Evaluates higher-order executive functions.</li>
+                                </ul>
+                                <p>The entire battery is administered individually and takes about 20 minutes, conducted in a quiet, controlled environment.</p>`,
+                            variables: `
+                                <ul>
+                                    <li><strong>Reaction Time (RT):</strong> The latency from stimulus presentation to response.</li>
+                                    <li><strong>Accuracy:</strong> Total, correct, and wrong attempts.</li>
+                                </ul>`
+                        },
+                        exp27: {
+                            title: "JAMAR Hand Dynamometer",
+                            principle: "Measures the maximum isometric grip strength of the hand. Squeezing the handle creates pressure within a sealed hydraulic system, which is translated into a force reading on a calibrated gauge. It provides an objective measure of muscle strength.",
+                            apparatus: "A JAMAR Hydraulic Hand Dynamometer with an adjustable handle and a gauge to display force in kilograms or pounds.",
+                            procedure: `
+                                <ol>
+                                    <li>The participant is seated in a standardized position (erect, feet flat, elbow at 90°).</li>
+                                    <li>The dynamometer handle is set to a comfortable position.</li>
+                                    <li>The participant is instructed to squeeze as hard as possible.</li>
+                                    <li>The peak force reading is recorded. Three readings are taken for each hand and averaged.</li>
+                                </ol>`,
+                            variables: "The primary variable is the <strong>force applied</strong>, measured in kilograms or pounds."
+                        },
+                        exp28: {
+                            title: "Bicycle Ergometer",
+                            principle: "A stationary bicycle that allows for the precise control and measurement of exercise workload. It is used to assess cardiovascular fitness and the physiological responses to exercise under standardized conditions by measuring variables like heart rate, blood pressure, and oxygen consumption at different workloads.",
+                            apparatus: "A bicycle ergometer with adjustable resistance, a pulse oximeter for monitoring heart rate (HR) and blood pressure (BP), and a display unit.",
+                            procedure: `
+                                <p>Three different protocols are described:</p>
+                                <ol>
+                                    <li><strong>Six-minute Cycle Ergometer Exercise Test:</strong> A test of functional exercise capacity against a constant resistance.</li>
+                                    <li><strong>YMCA Cycle Ergometer Submaximal Test:</strong> A submaximal test to estimate an individual's maximal oxygen uptake (VO2max).</li>
+                                    <li><strong>Fixed Workload Exercise Test:</strong> Assesses the cardiovascular response to a fixed exercise challenge.</li>
+                                </ol>`,
+                            variables: "Variables depend on the protocol but include performance metrics (distance, speed), cardiovascular parameters (HR, BP), and metabolic parameters (energy expended, estimated VO2max)."
+                        },
+                        exp29: {
+                            title: "Flicker Fusion Apparatus",
+                            principle: "Measures the Critical Flicker-Fusion Frequency (CFF), which is the frequency at which a flickering light is perceived as a steady, continuous light. CFF is an index of the temporal processing speed of the visual system and overall CNS arousal. CNS depressants tend to decrease CFF, while stimulants increase it.",
+                            apparatus: "A box containing light beams interrupted by a rotating disc with open sectors. The speed of the disc can be varied to produce light flickering at different frequencies.",
+                            procedure: `
+                                <ol>
+                                    <li>The subject is seated a standard distance from the apparatus in a dark room.</li>
+                                    <li>The CFF threshold is determined using both ascending trials (frequency increased until light appears steady) and descending trials (frequency decreased until light appears to flicker).</li>
+                                    <li>The final CFF is the average of multiple ascending and descending trials.</li>
+                                </ol>`,
+                            variables: "The primary variable is the <strong>Critical Flicker-Fusion Frequency (CFF)</strong>, measured in Hertz (Hz)."
+                        },
+                        exp30: {
+                            title: "Hand Stabilimeter",
+                            principle: "Investigates human psychomotor function, specifically visual-motor coordination and hand tremor. It quantifies tremor by requiring a subject to move a hand-held stylus through a progressively narrowing groove without touching the sides. Each contact is recorded as a measure of hand steadiness.",
+                            apparatus: "A unit with two adjustable steel plates forming a groove that narrows from one end to the other, connected to an impulse counter.",
+                            procedure: `
+                                <ol>
+                                    <li>Participants are divided into groups and administered the test drug or placebo.</li>
+                                    <li>The subject moves a hand-held stylus through the groove, trying to avoid contact with the sides.</li>
+                                    <li>The impulse counter records the total number of contacts made.</li>
+                                </ol>`,
+                            variables: "The primary variable is the <strong>number of contacts</strong>, which is taken as the number of tremors."
+                        }
+                    }
+                }
+            }
+        }
+    };
+
+    const navContainer = document.getElementById('protocol-nav-container');
+    const contentDisplay = document.getElementById('content-display');
+    let firstExpKey = null;
+
+    // Function to create navigation links
+    function createNav() {
+        for (const partKey in experimentsData) {
+            const part = experimentsData[partKey];
+            const partTitle = document.createElement('h2');
+            partTitle.textContent = part.title;
+            navContainer.appendChild(partTitle);
+
+            for (const sectionKey in part.sections) {
+                const section = part.sections[sectionKey];
+                const sectionTitle = document.createElement('h3');
+                // sectionTitle.textContent = section.title; // Optional: if you want section titles in nav
+                // navContainer.appendChild(sectionTitle);
+
+                const navList = document.createElement('ul');
+                navList.id = 'experiment-nav';
+
+                for (const expKey in section.experiments) {
+                    if (!firstExpKey) firstExpKey = expKey; // Capture the first experiment key
+                    const experiment = section.experiments[expKey];
+                    const listItem = document.createElement('li');
+                    const link = document.createElement('a');
+                    link.href = `#${expKey}`;
+                    link.textContent = experiment.title;
+                    link.dataset.expId = expKey;
+                    listItem.appendChild(link);
+                    navList.appendChild(listItem);
+                }
+                navContainer.appendChild(navList);
+            }
+        }
+    }
+
+    // Function to find an experiment by its ID across all parts and sections
+    function findExperimentById(expId) {
+        for (const partKey in experimentsData) {
+            const part = experimentsData[partKey];
+            for (const sectionKey in part.sections) {
+                const section = part.sections[sectionKey];
+                if (section.experiments[expId]) {
+                    return section.experiments[expId];
+                }
+            }
+        }
+        return null;
+    }
+
+    // Function to load experiment content
+    function loadContent(expId) {
+        const experiment = findExperimentById(expId);
+        if (!experiment) {
+            contentDisplay.innerHTML = '<h2>Content not found</h2><p>Please select an experiment from the navigation menu.</p>';
+            return;
+        }
+
+        let html = `<h2>${experiment.title}</h2>`;
+        
+        const sections = {
+            'Principle': experiment.principle,
+            'Apparatus and Materials': experiment.apparatus,
+            'Experimental Procedure': experiment.procedure,
+            'Variables and Data Analysis': experiment.variables,
+            'Modifications and Variations': experiment.modifications,
+            'Methodological Considerations': experiment.methodological_considerations,
+            'Applications in Research': experiment.applications
+        };
+
+        for (const sectionTitle in sections) {
+            if (sections) {
+                html += `<h3>${sectionTitle}</h3><div>${sections}</div>`;
+            }
+        }
+
+        contentDisplay.innerHTML = html;
+        
+        // Update active link
+        document.querySelectorAll('#sidebar a').forEach(a => {
+            a.classList.remove('active');
+            if (a.dataset.expId === expId) {
+                a.classList.add('active');
+            }
+        });
+    }
+
+    // Event listener for navigation clicks
+    navContainer.addEventListener('click', function(e) {
+        if (e.target.tagName === 'A') {
+            e.preventDefault();
+            const expId = e.target.dataset.expId;
+            loadContent(expId);
+            window.history.pushState({expId: expId}, '', `#${expId}`);
+        }
+    });
+    
+    // Handle browser back/forward buttons
+    window.onpopstate = function(event) {
+        if (event.state && event.state.expId) {
+            loadContent(event.state.expId);
+        } else {
+            // If no state, load the initial one based on hash or default
+            const hash = window.location.hash.substring(1);
+            const initialExpId = hash && findExperimentById(hash)? hash : firstExpKey;
+            loadContent(initialExpId);
+        }
+    };
+
+    // Initial setup
+    createNav();
+    const initialHash = window.location.hash.substring(1);
+    const initialExpId = initialHash && findExperimentById(initialHash)? initialHash : firstExpKey;
+    loadContent(initialExpId);
+    // Set initial state for back/forward navigation
+    if (!window.history.state) {
+         window.history.replaceState({expId: initialExpId}, '', `#${initialExpId}`);
+    }
+});
+</script>
+</template>
